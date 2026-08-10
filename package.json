@@ -1,0 +1,18 @@
+{
+  "name": "az-roofing-solutions",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A-Z Roofing Solutions — Corsicana, TX. One-page site with an embedded Retell voice agent that books free roof inspections onto Cal.com.",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort --host",
+    "build": "vite build",
+    "preview": "vite preview --port 4174"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "retell-client-js-sdk": "^2.0.8"
+  }
+}

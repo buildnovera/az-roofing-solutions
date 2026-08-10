@@ -1,0 +1,827 @@
+/* ============================================================================
+   A-Z ROOFING SOLUTIONS — design system
+   ----------------------------------------------------------------------------
+   Residential roofing. The people reading this are homeowners who just found
+   hail damage, so the page is built for trust rather than atmosphere: deep
+   navy, clean white, and the red off the A-Z logo reserved for the things you
+   click. Navy is what roofing and insurance brands use because it reads
+   established and safe; the red keeps it theirs.
+
+   Every photograph on the site is A-Z's own and none is larger than
+   400 x 300 except the wide roof banner. Nothing is ever scaled up past its
+   native size — that is why the hero puts type on solid navy with the photo
+   as a full-width band beneath it, instead of stretching a small image behind
+   the headline.
+   ========================================================================== */
+
+:root{
+  /* surfaces */
+  --navy:      #10294A;
+  --navy-2:    #0B1D36;
+  --navy-3:    #1B3C66;
+  --paper:     #F4F7FA;
+  --paper-2:   #E7EDF4;
+  --card:      #FFFFFF;
+
+  /* type */
+  --ink:       #101828;
+  --ink-2:     #4B5A6B;
+  --chalk:     #EEF3F8;
+  --chalk-2:   #9DB2C9;
+
+  /* accent */
+  --red:       #C8261A;
+  --red-deep:  #A11C12;
+  --red-lite:  #E8402F;
+
+  /* lines */
+  --line:      rgba(16,41,74,.16);
+  --line-2:    rgba(16,41,74,.09);
+  --line-d:    rgba(255,255,255,.17);
+
+  --shadow:    0 1px 2px rgba(16,41,74,.06), 0 10px 28px rgba(16,41,74,.09);
+  --shadow-lg: 0 2px 6px rgba(16,41,74,.08), 0 24px 56px rgba(16,41,74,.16);
+
+  --display: 'Archivo', 'Inter Tight', system-ui, sans-serif;
+  --body:    'Inter Tight', system-ui, -apple-system, sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  --pad:  clamp(20px, 5vw, 64px);
+  --maxw: 1240px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0 }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100% }
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{ background:var(--red); color:#fff }
+a{ color:inherit; text-decoration:none }
+canvas{ display:block }
+img{ max-width:100% }
+
+.shell{ position:relative }
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad) }
+
+.eyebrow{
+  font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--red);
+}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; padding:13px var(--pad);
+  background:var(--navy);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  transition:padding .4s var(--ease), box-shadow .4s var(--ease);
+}
+.nav.stuck{ box-shadow:0 2px 22px rgba(16,41,74,.28); padding-block:10px }
+
+.nav-mark{ display:flex; align-items:baseline; gap:9px; padding-block:4px; flex:none }
+.nav-mark b{
+  font-family:var(--display); font-weight:700; font-size:23px;
+  letter-spacing:-.02em; color:#fff; display:inline-block;
+}
+.nav-mark > span{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.19em;
+  text-transform:uppercase; color:var(--chalk-2);
+}
+.nav-links{ display:flex; gap:26px; align-items:center; min-width:0 }
+.nav-links a{
+  font-size:14px; font-weight:500; color:rgba(255,255,255,.82);
+  transition:color .3s var(--ease);
+}
+.nav-links a:hover{ color:#fff }
+@media (max-width:980px){ .nav-links a:not(.pill){ display:none } }
+
+/* The phone number is the loudest thing on the bar — it is the CTA. */
+.pill{
+  font-family:var(--mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.08em; text-transform:uppercase;
+  border-radius:6px; padding:11px 18px;
+  background:var(--red); color:#fff !important; border:1px solid var(--red);
+  white-space:nowrap;
+  transition:background .3s var(--ease), border-color .3s var(--ease);
+}
+.pill:hover{ background:var(--red-deep); border-color:var(--red-deep) }
+.pill:focus-visible{ outline:3px solid #fff; outline-offset:2px }
+
+/* Below this the wordmark's sub-label and the phone button together are wider
+   than the bar, and the number — the single most important control on the
+   page — was getting clipped. The sub-label goes first; the number stays. */
+@media (max-width:620px){
+  .nav-mark > span{ display:none }
+  .nav{ gap:12px }
+}
+@media (max-width:400px){
+  .pill{ padding:11px 14px; letter-spacing:.03em }
+  .pill-verb{ display:none }
+}
+
+/* ============================================================
+   Hero — type on solid navy, real photo as a band beneath
+   ============================================================ */
+.hero{
+  position:relative; background:var(--navy); color:var(--chalk);
+  padding:clamp(112px,15vh,150px) 0 0;
+}
+/* A faint roof-pitch chevron, drawn rather than photographed, so it stays
+   crisp at any size and costs nothing. */
+.hero::before{
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:
+    radial-gradient(120% 80% at 84% 8%, rgba(27,60,102,.85), transparent 62%),
+    repeating-linear-gradient(135deg,
+      rgba(255,255,255,.028) 0 2px, transparent 2px 34px);
+}
+.hero-inner{ position:relative; z-index:2; padding-bottom:clamp(52px,7vh,76px) }
+
+.status{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:11px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:#fff;
+  border:1px solid var(--line-d); border-radius:100px;
+  padding:8px 16px 8px 12px; background:rgba(255,255,255,.08);
+}
+.dot{ position:relative; width:7px; height:7px; border-radius:50%; background:#4ADE80; flex:none }
+.dot::after{
+  content:''; position:absolute; inset:-4px; border-radius:50%;
+  border:1px solid rgba(74,222,128,.65); animation:ring 2.6s var(--ease) infinite;
+}
+@keyframes ring{
+  0%{ transform:scale(.6); opacity:.9 }
+  100%{ transform:scale(2.6); opacity:0 }
+}
+
+h1{
+  font-family:var(--display); font-weight:700; color:#fff;
+  font-size:clamp(42px, 7.4vw, 92px); line-height:.98; letter-spacing:-.035em;
+  margin:24px 0 0; max-width:15ch;
+}
+h1 .ln{ display:block; overflow:hidden; padding-bottom:.05em }
+/* Visible by default. The entrance script hides these itself just before it
+   animates them, so a stylesheet-only render — or a page where the module
+   never executes — still shows the headline instead of an empty hero. */
+h1 .w{ display:inline-block }
+h1 em{ font-style:italic; color:#7FB2FF }
+
+.lede{
+  margin-top:22px; max-width:52ch; font-size:clamp(16px,1.45vw,18.5px);
+  color:var(--ink-2); line-height:1.68;
+}
+.hero .lede{ color:rgba(255,255,255,.82) }
+.hero-cta{ margin-top:34px; display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+
+.hero-meta{
+  margin-top:46px; display:flex; gap:clamp(22px,5vw,54px); flex-wrap:wrap;
+  border-top:1px solid var(--line-d); padding-top:20px;
+}
+.hero-meta div{ display:flex; flex-direction:column; gap:3px }
+.hero-meta b{
+  font-family:var(--display); font-size:clamp(21px,2.5vw,29px);
+  font-weight:700; letter-spacing:-.02em; color:#fff; line-height:1.1;
+}
+.hero-meta small{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--chalk-2);
+}
+
+/* The 1920x370 banner is the one photo big enough to run full width, so it
+   runs full width and nothing gets upscaled. */
+.hero-band{
+  position:relative; z-index:2; height:clamp(160px,24vw,300px);
+  overflow:hidden; background:var(--navy-2);
+}
+.hero-band img{ width:100%; height:100%; object-fit:cover; display:block }
+.hero-band::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(16,41,74,.5), transparent 42%);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{
+  position:relative; display:inline-flex; align-items:center; gap:10px;
+  font-family:inherit; font-size:15px; font-weight:600; line-height:1;
+  padding:16px 24px; border-radius:7px; cursor:pointer;
+  border:1px solid var(--line); background:transparent; color:var(--ink);
+  will-change:transform;
+  transition:background .3s var(--ease), border-color .3s var(--ease),
+             color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.btn .arw{ transition:transform .35s var(--ease) }
+.btn:hover .arw{ transform:translateX(3px) }
+.btn:focus-visible{ outline:3px solid var(--red); outline-offset:3px }
+.btn:hover{ border-color:var(--navy); background:rgba(16,41,74,.05) }
+
+/* Primary — the one that books the inspection. */
+.btn.solid{
+  background:var(--red); border-color:var(--red); color:#fff;
+  box-shadow:0 2px 10px rgba(200,38,26,.3);
+}
+.btn.solid:hover{
+  background:var(--red-deep); border-color:var(--red-deep);
+  box-shadow:0 6px 20px rgba(200,38,26,.38);
+}
+
+/* Buttons on a navy band. */
+.band-dark .btn, .hero .btn{ color:#fff; border-color:var(--line-d) }
+.band-dark .btn:hover, .hero .btn:hover{
+  background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.45);
+}
+.band-dark .btn.solid, .hero .btn.solid{ border-color:var(--red); color:#fff }
+.band-dark .btn.solid:hover, .hero .btn.solid:hover{
+  background:var(--red-lite); border-color:var(--red-lite);
+}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+section{ position:relative; padding:clamp(70px,9.5vh,110px) 0 }
+section[id]{ scroll-margin-top:74px }
+.band-alt{ background:var(--paper-2) }
+.band-dark{
+  position:relative; background:var(--navy); color:var(--chalk); isolation:isolate;
+}
+.band-dark::before{
+  content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:repeating-linear-gradient(135deg,
+    rgba(255,255,255,.028) 0 2px, transparent 2px 34px);
+}
+.band-dark > *{ position:relative; z-index:1 }
+.band-dark h2{ color:#fff }
+.band-dark h2 em{ color:#7FB2FF }
+.band-dark .sec-note{ color:var(--chalk-2) }
+.band-dark .eyebrow{ color:#7FB2FF }
+
+.sec-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:28px; flex-wrap:wrap; margin-bottom:42px;
+}
+h2{
+  font-family:var(--display); font-weight:700; letter-spacing:-.034em;
+  font-size:clamp(31px,4.4vw,55px); line-height:1.03; max-width:15ch;
+  color:var(--navy);
+}
+h2 em{ font-style:italic; color:var(--red) }
+.sec-note{ max-width:34ch; color:var(--ink-2); font-size:15.5px }
+.sec-foot{
+  margin-top:26px; color:var(--ink-2); font-size:15px; max-width:64ch;
+  border-left:3px solid var(--red); padding-left:16px;
+}
+.band-dark .sec-foot{ color:var(--chalk-2); border-left-color:#7FB2FF }
+
+/* ============================================================
+   Service cards
+   ============================================================ */
+.cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; perspective:1400px }
+@media (max-width:1040px){ .cards{ grid-template-columns:repeat(2,1fr) } }
+@media (max-width:700px){  .cards{ grid-template-columns:1fr } }
+
+.card{
+  position:relative; display:flex; flex-direction:column;
+  border-radius:12px; overflow:hidden;
+  border:1px solid var(--line-2); background:var(--card);
+  box-shadow:var(--shadow);
+  transform-style:preserve-3d; will-change:transform;
+  transition:box-shadow .45s var(--ease), border-color .45s var(--ease);
+}
+.card:hover{ box-shadow:var(--shadow-lg); border-color:var(--line) }
+
+/* Source photos are 400x300. The card column is ~360px, so the frame is
+   capped just under native size and the picture stays sharp. */
+.card-img{ height:186px; overflow:hidden; background:var(--paper-2); flex:none }
+.card-img img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 1.1s var(--ease);
+}
+.card:hover .card-img img{ transform:scale(1.05) }
+
+.card .idx{
+  font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.17em; color:var(--red); margin-top:22px; padding-inline:26px;
+}
+.card h3{
+  font-family:var(--display); font-weight:700; font-size:24px;
+  letter-spacing:-.028em; margin:9px 0; padding-inline:26px; color:var(--navy);
+}
+.card p{ color:var(--ink-2); font-size:15px; line-height:1.62; padding-inline:26px }
+.card ul{
+  list-style:none; margin:18px 26px 26px; padding-top:16px;
+  border-top:1px solid var(--line-2);
+}
+.card li{ font-size:14px; color:var(--ink-2); padding:6px 0 6px 20px; position:relative }
+.card li::before{
+  content:''; position:absolute; left:0; top:14px;
+  width:9px; height:2px; background:var(--red);
+}
+.card .shine{
+  position:absolute; inset:0; opacity:0; pointer-events:none; z-index:2;
+  background:radial-gradient(400px circle at var(--sx,50%) var(--sy,50%),
+             rgba(16,41,74,.07), transparent 62%);
+  transition:opacity .45s var(--ease);
+}
+.card:hover .shine{ opacity:1 }
+
+/* ============================================================
+   Gallery
+   ============================================================ */
+.gallery{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px }
+@media (max-width:940px){ .gallery{ grid-template-columns:repeat(2,1fr) } }
+.shot{
+  position:relative; overflow:hidden; border-radius:10px;
+  background:var(--paper-2); aspect-ratio:4/3; box-shadow:var(--shadow);
+}
+.shot img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 1.1s var(--ease);
+}
+.shot:hover img{ transform:scale(1.05) }
+.shot figcaption{
+  position:absolute; left:0; right:0; bottom:0; padding:32px 13px 11px;
+  font-family:var(--mono); font-size:10px; font-weight:500;
+  letter-spacing:.13em; text-transform:uppercase; color:#fff;
+  background:linear-gradient(to top, rgba(11,29,54,.9), transparent);
+}
+
+/* ============================================================
+   Credentials
+   ============================================================ */
+.creds{
+  margin-top:28px; display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:center; gap:clamp(24px,5vw,58px);
+  border:1px solid var(--line-2); border-radius:12px; padding:26px 30px;
+  background:var(--card); box-shadow:var(--shadow);
+}
+.creds img{
+  height:42px; width:auto; opacity:.78;
+  transition:opacity .35s var(--ease), transform .35s var(--ease);
+}
+.creds img:hover{ opacity:1; transform:translateY(-2px) }
+
+/* ============================================================
+   Why us
+   ============================================================ */
+.why{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+  background:var(--line-2); border:1px solid var(--line-2);
+  border-radius:12px; overflow:hidden;
+}
+@media (max-width:820px){ .why{ grid-template-columns:1fr } }
+.why-item{
+  background:var(--card); padding:32px 30px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.why-item .n{
+  font-family:var(--mono); font-size:11px; font-weight:500;
+  letter-spacing:.17em; color:var(--red);
+}
+.why-item h3{
+  font-family:var(--display); font-weight:700; color:var(--navy);
+  font-size:clamp(19px,2.2vw,24px); letter-spacing:-.028em;
+}
+.why-item p{ color:var(--ink-2); font-size:15px; line-height:1.62; max-width:42ch }
+
+/* ============================================================
+   The phone line — transcript demo (navy band)
+   ============================================================ */
+.demo{ display:grid; grid-template-columns:1.06fr .94fr; gap:20px; align-items:stretch }
+@media (max-width:940px){ .demo{ grid-template-columns:1fr } }
+
+.panel{ border:1px solid var(--line-d); border-radius:14px; padding:26px; background:var(--navy-2) }
+.panel-top{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:18px; gap:12px; flex-wrap:wrap;
+}
+.panel-top .who{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--chalk-2);
+}
+#wave{ width:100%; height:86px; border-radius:8px; background:rgba(0,0,0,.26) }
+.script{ margin-top:20px; display:flex; flex-direction:column; gap:13px; min-height:230px }
+.line{ display:flex; gap:12px; opacity:0; transform:translateY(8px) }
+.line.in{ opacity:1; transform:none; transition:all .6s var(--ease) }
+.line b{
+  font-family:var(--mono); font-size:9.5px; font-weight:500;
+  letter-spacing:.13em; text-transform:uppercase; color:#7FB2FF;
+  flex:none; width:58px; padding-top:5px;
+}
+.line.caller b{ color:var(--chalk-2) }
+.line p{ font-size:15px; color:var(--chalk); line-height:1.55 }
+.line.caller p{ color:var(--chalk-2) }
+.replay{
+  margin-top:18px; font-family:var(--mono); font-size:10.5px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--chalk-2); border:1px solid var(--line-d);
+  background:none; border-radius:100px; padding:9px 16px; cursor:pointer;
+  transition:color .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+.replay:hover{ color:#fff; border-color:#7FB2FF; background:rgba(127,178,255,.14) }
+
+.facts{
+  display:flex; flex-direction:column; gap:1px;
+  background:var(--line-d); border:1px solid var(--line-d);
+  border-radius:14px; overflow:hidden;
+}
+.fact{
+  background:var(--navy-2); padding:24px 26px;
+  display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center;
+}
+.fact b{
+  font-family:var(--display); font-size:clamp(21px,2.8vw,30px);
+  font-weight:700; letter-spacing:-.03em; line-height:1; color:#fff;
+}
+.fact span{ font-size:14.5px; color:var(--chalk-2); max-width:40ch; line-height:1.6 }
+
+/* ============================================================
+   Customer quote
+   ============================================================ */
+.beam-panel{
+  position:relative; border-radius:14px; overflow:hidden;
+  background:var(--card); border:1px solid var(--line-2);
+  box-shadow:var(--shadow);
+  padding:clamp(42px,6vw,72px) clamp(24px,5vw,60px);
+}
+.beam-panel::before{
+  content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--red);
+}
+.reviews{ text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px }
+.stars{ display:flex; gap:7px }
+.stars svg{ width:23px; height:23px; color:var(--red) }
+.quote{
+  max-width:56ch; font-family:var(--display); font-weight:500;
+  font-size:clamp(19px,2.2vw,27px); line-height:1.45; letter-spacing:-.025em;
+  color:var(--navy);
+}
+.quote-by{
+  font-family:var(--mono); font-size:11px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--ink-2);
+}
+
+/* ============================================================
+   Process
+   ============================================================ */
+.steps{ border-top:1px solid var(--line) }
+.step{
+  display:grid; grid-template-columns:74px 1fr 1.15fr; gap:22px; align-items:start;
+  padding:26px 0; border-bottom:1px solid var(--line);
+  transition:background .35s var(--ease);
+}
+.step:hover{ background:rgba(16,41,74,.03) }
+@media (max-width:760px){ .step{ grid-template-columns:52px 1fr } .step p{ grid-column:2 } }
+.step .n{
+  font-family:var(--mono); font-size:11px; font-weight:500;
+  letter-spacing:.17em; color:var(--red); padding-top:8px;
+}
+.step h3{
+  font-family:var(--display); font-weight:700; color:var(--navy);
+  font-size:clamp(19px,2.5vw,27px); letter-spacing:-.03em;
+}
+.step p{ color:var(--ink-2); font-size:15px; max-width:46ch }
+
+/* ============================================================
+   Service area chips
+   ============================================================ */
+.chips{ list-style:none; display:flex; flex-wrap:wrap; gap:10px }
+.chips li{
+  font-family:var(--mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.09em; text-transform:uppercase;
+  border:1px solid var(--line); border-radius:6px; padding:12px 18px;
+  color:var(--navy); background:var(--card);
+  transition:border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.chips li:hover{ border-color:var(--red); color:var(--red); transform:translateY(-2px) }
+
+/* ============================================================
+   Hours, address, phone
+   ============================================================ */
+.contact-grid{ display:grid; grid-template-columns:1fr; gap:18px; align-items:stretch }
+@media (min-width:880px){
+  .contact-grid{ grid-template-columns:repeat(3, minmax(0,1fr)) }
+  .cbox-hours{ order:1 } .cbox-email{ order:2 } .cbox-call{ order:3 }
+}
+.cbox{
+  border:1px solid var(--line-2); border-radius:12px; padding:30px 28px;
+  background:var(--card); box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:16px; height:100%;
+}
+.cbox h3{
+  font-family:var(--display); font-weight:700; font-size:21px;
+  letter-spacing:-.03em; color:var(--navy);
+}
+.hours-row{
+  display:flex; justify-content:space-between; gap:14px;
+  padding:11px 0; border-bottom:1px solid var(--line-2); font-size:14.5px;
+}
+.hours-row:last-of-type{ border-bottom:none }
+.hours-row span:first-child{ color:var(--ink-2) }
+.hours-row span:last-child{
+  color:var(--navy); font-family:var(--mono); font-size:12px;
+  font-weight:500; letter-spacing:.05em;
+}
+
+.tel{
+  display:inline-block; font-family:var(--display); font-weight:700;
+  font-size:clamp(26px,3.3vw,37px); letter-spacing:-.035em; color:var(--red);
+  transition:color .3s var(--ease);
+}
+.tel:hover{ color:var(--red-deep); text-decoration:underline; text-underline-offset:5px }
+.addr{
+  display:inline-block; font-family:var(--display); font-weight:600;
+  font-size:clamp(18px,1.9vw,22px); line-height:1.35; letter-spacing:-.025em;
+  color:var(--navy); transition:color .3s var(--ease);
+}
+.addr:hover{ color:var(--red) }
+.cmeta{ font-size:14.5px; color:var(--ink-2); line-height:1.62 }
+.cmeta a{ color:var(--red); font-weight:600 }
+.cmeta a:hover{ text-decoration:underline; text-underline-offset:3px }
+
+/* The embed sits over a real fallback: map iframes are routinely blocked by
+   privacy extensions and locked-down networks, and an empty grey box is worse
+   than no map at all. */
+.map{
+  position:relative; margin-top:18px;
+  border:1px solid var(--line-2); border-radius:12px;
+  overflow:hidden; height:clamp(280px,34vw,390px);
+  background:var(--paper-2); box-shadow:var(--shadow);
+}
+.map-fallback{
+  position:absolute; inset:0; z-index:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; padding:28px; text-align:center; background:var(--paper-2);
+  transition:opacity .4s var(--ease);
+}
+.map-fallback b{
+  font-family:var(--display); font-weight:700; font-size:20px;
+  letter-spacing:-.03em; color:var(--navy);
+}
+.map-fallback span{ color:var(--ink-2); font-size:15px; line-height:1.5 }
+.map-fallback .map-open{
+  margin-top:6px; font-family:var(--mono); font-size:11px; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--red); font-weight:500;
+}
+.map-fallback:hover .map-open{ text-decoration:underline; text-underline-offset:3px }
+.map iframe{
+  position:relative; z-index:1;
+  width:100%; height:100%; border:0; display:block;
+  filter:saturate(.8) contrast(1.02);
+  transition:filter .5s var(--ease);
+}
+.map:hover iframe{ filter:none }
+/* Until the embed has actually loaded its tiles it paints transparent, and
+   the address underneath shows straight through it. Once it fires `load` the
+   iframe gets an opaque backdrop and covers the fallback properly. If it
+   never loads, this class is never added and the address stays visible. */
+.map.map-loaded iframe{ background:#fff }
+.map.map-loaded .map-fallback{ opacity:0 }
+
+/* ============================================================
+   Closing CTA + footer
+   ============================================================ */
+.contact{ text-align:center }
+.contact h2{ margin-inline:auto }
+.mailto{
+  display:inline-block; font-family:var(--display); font-weight:700;
+  font-size:clamp(32px,5.6vw,68px); letter-spacing:-.04em; margin-top:20px;
+  color:#fff; transition:color .3s var(--ease);
+}
+.mailto:hover{ color:#7FB2FF }
+
+.site-foot{ background:var(--navy-2); color:var(--chalk-2) }
+/* Extra room at the bottom so the fixed "Talk to us" launcher never sits on
+   top of the address or the copyright line. */
+footer{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:18px; flex-wrap:wrap; padding:26px 0 100px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase;
+}
+@media (min-width:760px){ footer{ padding-bottom:26px; padding-right:190px } }
+footer a{ color:#fff }
+footer a:hover{ color:#7FB2FF }
+.foot-logo{ height:36px; width:auto }
+
+/* ============================================================
+   Scroll reveal
+   ============================================================ */
+.reveal{ opacity:0; transform:translateY(22px) }
+.reveal.in{ opacity:1; transform:none; transition:opacity .8s var(--ease), transform .8s var(--ease) }
+.reveal.d1.in{ transition-delay:.07s }
+.reveal.d2.in{ transition-delay:.14s }
+.reveal.d3.in{ transition-delay:.21s }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition-duration:.01ms !important }
+  .reveal{ opacity:1; transform:none }
+  h1 .w{ transform:none; opacity:1 }
+}
+
+/* ============================================================
+   Voice agent — launcher, invite, call panel, mic notice
+   ============================================================ */
+.voice-fab{
+  position:fixed; z-index:2147483000; right:24px; bottom:24px;
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 22px 15px 18px; border-radius:100px; cursor:pointer;
+  font-family:var(--body); font-size:15px; font-weight:600; color:#fff;
+  border:none; background:var(--red);
+  box-shadow:0 6px 18px rgba(200,38,26,.36), 0 16px 44px rgba(16,41,74,.24);
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease),
+             background .3s var(--ease), opacity .3s var(--ease);
+}
+.voice-fab:hover{
+  background:var(--red-deep); transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(200,38,26,.44), 0 22px 56px rgba(16,41,74,.28);
+}
+.voice-fab:focus-visible{ outline:3px solid var(--navy); outline-offset:3px }
+.voice-fab .vf-ico{ display:inline-flex; flex:none }
+.voice-fab svg{ width:19px; height:19px; display:block }
+.voice-fab.hidden{ opacity:0; pointer-events:none; transform:translateY(10px) }
+@media (max-width:520px){ .voice-fab{ right:16px; bottom:16px } }
+
+.voice-panel{
+  position:fixed; z-index:2147483000; right:24px; bottom:24px;
+  width:min(340px, calc(100vw - 32px));
+  padding:22px; border-radius:16px;
+  border:1px solid var(--line-d); background:var(--navy);
+  box-shadow:0 26px 70px rgba(11,29,54,.5);
+  color:var(--chalk);
+  opacity:0; transform:translateY(14px) scale(.97); pointer-events:none;
+  transition:opacity .4s var(--ease), transform .4s var(--ease);
+}
+.voice-panel.on{ opacity:1; transform:none; pointer-events:auto }
+@media (max-width:520px){ .voice-panel{ right:16px; bottom:16px } }
+.vp-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:15px }
+.vp-who{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--chalk-2);
+}
+.vp-dot{
+  position:relative; width:7px; height:7px; border-radius:50%;
+  background:var(--chalk-2); flex:none; transition:background .3s;
+}
+.voice-panel.live .vp-dot{ background:#4ADE80 }
+.voice-panel.live .vp-dot::after{
+  content:''; position:absolute; inset:-4px; border-radius:50%;
+  border:1px solid rgba(74,222,128,.65); animation:ring 2.6s var(--ease) infinite;
+}
+.vp-x{
+  border:none; background:none; color:var(--chalk-2);
+  font-size:20px; line-height:1; cursor:pointer; padding:2px 4px;
+}
+.vp-x:hover{ color:#fff }
+#vp-wave{ width:100%; height:70px; border-radius:8px; background:rgba(0,0,0,.28) }
+.vp-name{
+  font-family:var(--display); font-size:20px; font-weight:700;
+  letter-spacing:-.028em; margin-top:14px; color:#fff;
+}
+.vp-hint{ font-size:13.5px; color:var(--chalk-2); line-height:1.55; margin-top:6px; min-height:2.6em }
+.vp-actions{ display:flex; gap:9px; margin-top:16px }
+.vp-btn{
+  flex:1; padding:11px 14px; border-radius:7px; cursor:pointer;
+  font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase;
+  border:1px solid var(--line-d); background:none; color:var(--chalk);
+  transition:border-color .3s var(--ease), background .3s var(--ease), color .3s var(--ease);
+}
+.vp-btn:hover{ border-color:#7FB2FF; background:rgba(127,178,255,.16); color:#fff }
+.vp-btn.danger{ border-color:rgba(255,130,130,.4); color:#FFB4B4 }
+.vp-btn.danger:hover{ border-color:#FF8A8A; background:rgba(255,120,120,.18) }
+
+/* The rotating invitation that pops up 5s in. */
+#voice-invite{
+  position:fixed; z-index:2147483000;
+  right:24px; bottom:98px; max-width:min(300px, calc(100vw - 48px));
+  display:flex; align-items:flex-start; gap:10px;
+  padding:14px 16px; border-radius:14px 14px 4px 14px;
+  border:1px solid var(--line-2); background:var(--card);
+  box-shadow:0 10px 24px rgba(16,41,74,.16), 0 26px 60px rgba(16,41,74,.18);
+  color:var(--ink); font-size:14.5px; line-height:1.45; text-align:left; cursor:pointer;
+  opacity:0; transform:translateY(12px) scale(.96); pointer-events:none;
+  transition:opacity .45s var(--ease), transform .45s var(--ease);
+}
+#voice-invite.on{ opacity:1; transform:none; pointer-events:auto }
+#voice-invite .vi-dot{
+  position:relative; flex:none; width:8px; height:8px; margin-top:6px;
+  border-radius:50%; background:#22C55E;
+}
+#voice-invite .vi-dot::after{
+  content:''; position:absolute; inset:-4px; border-radius:50%;
+  border:1px solid rgba(34,197,94,.6); animation:ring 2.6s var(--ease) infinite;
+}
+#voice-invite .vi-text{ flex:1 }
+#voice-invite .vi-sub{
+  display:block; margin-top:5px; font-family:var(--mono);
+  font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--red);
+}
+#voice-invite .vi-close{
+  flex:none; width:20px; height:20px; margin:-2px -4px 0 0; padding:0;
+  border:none; background:none; color:var(--ink-2); cursor:pointer;
+  font-size:16px; line-height:1; border-radius:50%;
+}
+#voice-invite .vi-close:hover{ color:var(--ink) }
+@media (max-width:520px){ #voice-invite{ right:16px; bottom:90px } }
+
+/* Microphone problems land here instead of a console error. */
+#mic-notice{
+  position:fixed; z-index:2147483001; left:50%; bottom:28px;
+  transform:translate(-50%, 20px);
+  max-width:min(460px, calc(100vw - 32px));
+  padding:16px 20px; border-radius:10px;
+  border:1px solid var(--line); border-left:4px solid var(--red);
+  background:var(--card); box-shadow:0 22px 56px rgba(16,41,74,.26);
+  color:var(--ink); font-size:14.5px; line-height:1.55;
+  opacity:0; pointer-events:none;
+  transition:opacity .4s var(--ease), transform .4s var(--ease);
+}
+#mic-notice.on{ opacity:1; transform:translate(-50%,0); pointer-events:auto }
+#mic-notice a{ color:var(--red); font-weight:600; white-space:nowrap }
+#mic-notice a:hover{ text-decoration:underline }
+#mic-notice button{
+  margin-left:10px; border:none; background:none; color:var(--ink-2);
+  cursor:pointer; font-size:16px; font-family:inherit;
+}
+#mic-notice button:hover{ color:var(--ink) }
+
+/* ============================================================
+   Booking page
+   ============================================================ */
+/* Wider than the marketing page — Cal's month view needs the room, otherwise
+   it stacks the calendar above the time slots and the column doubles in height. */
+.book-page{
+  --maxw:1420px;
+  padding-top:clamp(110px,14vh,150px);
+  padding-bottom:clamp(60px,8vh,96px);
+}
+.back-link{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-2); border:1px solid var(--line); border-radius:6px;
+  padding:10px 18px 10px 14px; margin-bottom:clamp(22px,4vw,36px);
+  transition:color .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+.back-link:hover{ color:var(--red); border-color:var(--red); background:rgba(200,38,26,.05) }
+.back-link:focus-visible{ outline:3px solid var(--red); outline-offset:3px }
+.back-link .back-arw{ font-size:14px; line-height:1; transition:transform .35s var(--ease) }
+.back-link:hover .back-arw{ transform:translateX(-3px) }
+
+.book-head{ text-align:center; margin-bottom:clamp(32px,5vw,50px) }
+.book-head h1{
+  margin:14px auto 0; max-width:16ch; color:var(--navy);
+  font-size:clamp(34px,5.2vw,66px);
+}
+.book-head h1 em{ color:var(--red) }
+.book-head .lede{ margin:18px auto 0; text-align:center; max-width:46ch }
+
+.book-grid{ display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:20px; align-items:start }
+@media (max-width:1040px){ .book-grid{ grid-template-columns:1fr } }
+
+.cal-shell{
+  border:1px solid var(--line-2); border-radius:14px; overflow:hidden;
+  background:var(--card); box-shadow:var(--shadow);
+  min-height:620px; position:relative; padding:6px;
+}
+/* Cal's embed measures its own content and resizes the iframe, so the shell is
+   left to grow with it rather than trapping it behind an inner scrollbar. */
+.cal-shell #az-cal{ width:100%; min-height:600px }
+.cal-shell #az-cal iframe{ width:100% !important; border-radius:10px }
+.cal-fallback{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:16px; padding:36px; text-align:center;
+  font-size:14.5px; color:var(--ink-2); transition:opacity .5s var(--ease);
+  background:var(--card);
+}
+.cal-fallback.gone{ opacity:0; pointer-events:none }
+.cal-fallback .spin{
+  width:26px; height:26px; border-radius:50%;
+  border:2px solid var(--line); border-top-color:var(--red);
+  animation:calspin 1s linear infinite;
+}
+@keyframes calspin{ to{ transform:rotate(360deg) } }
+
+.book-aside{ display:flex; flex-direction:column; gap:14px }
+.book-card{
+  border:1px solid var(--line-2); border-radius:12px; padding:26px 24px;
+  background:var(--card); box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:13px;
+}
+.book-card h2{ font-size:20px; max-width:none; line-height:1.2 }
+.book-card p{ font-size:14.5px; color:var(--ink-2); line-height:1.62 }
+.book-card ol{ list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:2px }
+.book-card ol li{ display:flex; gap:12px; font-size:14.5px; color:var(--ink-2); line-height:1.55 }
+.book-card ol b{
+  flex:none; font-family:var(--mono); font-size:10px; letter-spacing:.13em;
+  color:var(--red); padding-top:4px; font-weight:500;
+}
+.book-card .tel{ font-size:clamp(23px,2.8vw,31px) }
