@@ -27,6 +27,7 @@ Build for production with `npm run build` (output goes to `dist/`).
 | Retell LLM | `llm_ff2e3023528f44e342213391c98d` (gpt-4.1, voice `11labs-Kate`) |
 | Booking | Cal.com event type `6526761` — 30 min, real availability, America/Chicago |
 | Phone | (903) 871-0043 local, (888) 528-8998 toll-free, click-to-call throughout |
+| Hours | Mon–Thu 8 AM–5 PM, Fri–Sun closed (per the Google Business listing) |
 | Booking page | `/book.html` — Cal.com inline embed, same event type as the agent |
 
 Two pages: `index.html` (marketing) and `book.html` (booking). Both share
@@ -50,6 +51,25 @@ invited to talk, so the initial page load stays at ~6.5 kB of JavaScript.
 A rotating invitation appears 5 seconds after load, stays 5 seconds, hides for
 5 seconds, then cycles to the next message. It stops for good once someone
 starts a call or dismisses it, and pauses while the tab is in the background.
+
+## Hours — one thing to confirm
+
+The site now shows **Monday–Thursday 8 AM–5 PM, Friday–Sunday closed**, which
+is what the Google Business listing says. An earlier build had Monday–Friday.
+If Friday really is a working day, change the three places in `index.html`
+(the `hours-row` block, the `openingHoursSpecification` in the JSON-LD, and
+the sample-call transcript) and skip the script below.
+
+The voice agent's prompt was written under the old Monday–Friday assumption
+and lives on Retell's servers, not in this repo, so it needs correcting too:
+
+```bash
+node --env-file=.env scripts/sync-agent-hours.mjs          # show what changes
+node --env-file=.env scripts/sync-agent-hours.mjs --write  # apply it
+```
+
+It reads the live prompt, rewrites only the hours sentences, and prints a
+diff before touching anything.
 
 ## Who it is aimed at
 
